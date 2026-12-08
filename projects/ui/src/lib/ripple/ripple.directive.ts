@@ -1,4 +1,4 @@
-import { Directive, ElementRef, inject, NgZone, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, inject, Renderer2 } from '@angular/core';
 
 @Directive({
   selector: '[euiRipple]',
@@ -9,7 +9,6 @@ import { Directive, ElementRef, inject, NgZone, Renderer2 } from '@angular/core'
 export class Ripple {
   readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly renderer = inject(Renderer2);
-  readonly zone = inject(NgZone);
 
   protected onPointerDown(event: PointerEvent): void {
     const host = this.el.nativeElement;
@@ -36,19 +35,17 @@ export class Ripple {
     this.renderer.setStyle(ripple, 'transform', 'scale(0)');
     this.renderer.appendChild(host, ripple);
 
-    this.zone.runOutsideAngular(() => {
-      const animation = ripple.animate(
-        [
-          { transform: 'scale(0)', opacity: 0.35 },
-          { transform: 'scale(2.4)', opacity: 0 },
-        ],
-        { duration: 550, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
-      );
-      animation.onfinish = () => {
-        if (ripple.parentNode) {
-          this.renderer.removeChild(host, ripple);
-        }
-      };
-    });
+    const animation = ripple.animate(
+      [
+        { transform: 'scale(0)', opacity: 0.35 },
+        { transform: 'scale(2.4)', opacity: 0 },
+      ],
+      { duration: 550, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+    );
+    animation.onfinish = () => {
+      if (ripple.parentNode) {
+        this.renderer.removeChild(host, ripple);
+      }
+    };
   }
 }

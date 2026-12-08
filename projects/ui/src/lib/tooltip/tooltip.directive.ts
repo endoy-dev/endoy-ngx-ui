@@ -16,12 +16,12 @@ const POSITIONS: Record<TooltipPosition, ConnectedPosition> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="bg-surface-900 text-surface-0 dark:bg-surface-0 dark:text-surface-900 text-xs px-2 py-1 rounded shadow-lg max-w-xs pointer-events-none">
-      {{ text }}
+      {{ text() }}
     </div>
   `,
 })
 export class TooltipContent {
-  text = '';
+  public readonly text = input('');
 }
 
 @Directive({
@@ -68,8 +68,7 @@ export class Tooltip implements OnDestroy {
     }
 
     const ref = this.overlayRef.attach(new ComponentPortal(TooltipContent));
-    ref.instance.text = text;
-    ref.changeDetectorRef.detectChanges();
+    ref.setInput('text', text);
   }
 
   protected hide(): void {
