@@ -6,7 +6,7 @@
     "url": "https://github.com/endoy-dev/endoy-ngx-ui.git"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://npm-pkg.endoy.dev/"
   },
   "peerDependencies": {
     "@angular/common": "^22.0.0",

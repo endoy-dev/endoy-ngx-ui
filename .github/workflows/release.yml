@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   publish:
@@ -18,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://npm.pkg.github.com
+          registry-url: https://npm-pkg.endoy.dev/
           scope: '@endoy-dev'
 
       - name: Install dependencies
@@ -27,8 +26,9 @@ jobs:
       - name: Build library
         run: npx ng build ui
 
-      - name: Publish to GitHub Packages
+      - name: Publish to Verdaccio
         run: npm publish
         working-directory: dist/ui
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Token of the Verdaccio user ci (npm-pkg.endoy.dev)
+          NODE_AUTH_TOKEN: ${{ secrets.VERDACCIO_TOKEN }}
