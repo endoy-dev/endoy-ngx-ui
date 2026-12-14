@@ -7,7 +7,7 @@ Angular component library used across Endoy projects. It provides standalone com
 - [`@lucide/angular`](https://lucide.dev/guide/angular/) `^1.31.0` for any component that renders an icon
 
 ## Installation
-The package is published to the Endoy npm registry (Verdaccio). Point `@endoy-dev` packages there in your `.npmrc`; reading needs no token:
+The package is published to the Endoy npm registry at `npm-pkg.endoy.dev`. Point `@endoy-dev` packages there in your `.npmrc`; reading needs no token:
 ```
 @endoy-dev:registry=https://npm-pkg.endoy.dev/
 ```

@@ -26,7 +26,7 @@ jobs:
       - name: Build library
         run: npx ng build ui
 
-      - name: Publish to Verdaccio
+      - name: Publish to npm-pkg.endoy.dev
         run: npm publish
         working-directory: dist/ui
         env:
